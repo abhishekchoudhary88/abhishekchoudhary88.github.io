@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --bg-primary: #03040a;
+  --bg-secondary: #070b18;
+  --bg-elevated: rgba(11, 16, 32, 0.88);
+  --bg-elevated-strong: rgba(13, 20, 40, 0.92);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glow: rgba(56, 189, 248, 0.35);
+  --accent-blue: #3b82f6;
+  --accent-cyan: #22d3ee;
+  --accent-purple: #8b5cf6;
+  --grid-line: rgba(56, 189, 248, 0.055);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme='light'] {
+  --bg-primary: #f4f7fc;
+  --bg-secondary: #e8eef8;
+  --bg-elevated: rgba(255, 255, 255, 0.9);
+  --bg-elevated-strong: rgba(255, 255, 255, 0.95);
+  --text-primary: #0b1120;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-subtle: rgba(15, 23, 42, 0.1);
+  --border-glow: rgba(37, 99, 235, 0.35);
+  --accent-blue: #2563eb;
+  --accent-cyan: #0891b2;
+  --accent-purple: #7c3aed;
+  --grid-line: rgba(37, 99, 235, 0.055);
+  --card-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.25);
+    color: var(--text-primary);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #22d3ee, #8b5cf6);
+  border-radius: 9999px;
+}
+
+/* Fast Card Surface (avoids per-card backdrop-filter GPU bottlenecks) */
+.glass-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+/* Blur reserved strictly for sticky Navbar and open Modals */
+.glass-panel-strong {
+  background: var(--bg-elevated-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+/* Skip painting off-screen sections until scrolled near */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
+}
+
+/* Gradient Text */
+.text-gradient-ai {
+  background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 48%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='light'] .text-gradient-ai {
+  background: linear-gradient(135deg, #2563eb 0%, #0891b2 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crisp Static Cyber Grid (0% GPU scroll cost) */
+.cyber-grid {
+  background-size: 54px 54px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+
+/* Lightweight Glowing Border on Hover */
+.glow-border {
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.glow-border:hover {
+  border-color: rgba(34, 211, 238, 0.38);
+  box-shadow: 0 14px 36px rgba(14, 165, 233, 0.12);
+}
+
+/* Pure GPU Keyframe Animations (60fps, zero layout cost) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-18deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes scanSweep {
+  0%,
+  100% {
+    transform: translate3d(0, -10%, 0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 420px, 0);
+  }
+}
+
+.holo-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.65), transparent);
+  animation: scanSweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pipelinePulse {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0);
+  }
+}
+
+.pipeline-pulse {
+  width: 45%;
+  animation: pipelinePulse 2.4s linear infinite;
+  will-change: transform;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track,
+  .btn-shimmer::after,
+  .holo-scanline,
+  .pipeline-pulse {
+    animation: none !important;
+  }
+}
