@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Cpu, ExternalLink, Github, Lock, X } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
@@ -23,7 +24,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     };
   }, [project, onClose]);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {project && (
         <motion.div
@@ -71,6 +74,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               {project.fullDescription}
             </p>
+
+            {project.image && (
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-slate-950/60">
+                <img
+                  src={project.image}
+                  alt={`${project.title} visual preview`}
+                  className="aspect-video w-full object-cover"
+                />
+              </div>
+            )}
 
             {/* Architecture Flow */}
             <div className="mt-6 rounded-2xl border border-[var(--border-subtle)] bg-white/[0.03] p-4">
@@ -151,6 +164,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };

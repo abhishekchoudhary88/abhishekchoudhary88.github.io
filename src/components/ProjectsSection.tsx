@@ -125,6 +125,22 @@ export const ProjectsSection: React.FC = () => {
                 </div>
               </div>
 
+              {featuredDemo.image && (
+                <div
+                  onClick={() => setSelectedProject(featuredDemo)}
+                  className="group relative aspect-video w-full shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-white/15 bg-slate-950 shadow-lg lg:w-72"
+                >
+                  <img
+                    src={featuredDemo.image}
+                    alt={featuredDemo.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                </div>
+              )}
+
               <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-col lg:items-stretch">
                 <a
                   href={featuredDemo.demoUrl}
@@ -205,27 +221,40 @@ export const ProjectsSection: React.FC = () => {
                     maxTilt={6}
                     className="glass-panel glow-border group flex h-full flex-col overflow-hidden rounded-3xl"
                   >
-                    {/* Visual Preview Header with Hover Zoom */}
+                    {/* Visual Preview Header with Project Photo & Hover Zoom */}
                     <div
                       onClick={() => setSelectedProject(project)}
-                      className={`relative h-44 cursor-pointer overflow-hidden border-b border-[var(--border-subtle)] bg-gradient-to-br ${gradient} p-5`}
+                      className={`relative h-48 cursor-pointer overflow-hidden border-b border-[var(--border-subtle)] bg-gradient-to-br ${gradient} p-4`}
                     >
-                      <div className="cyber-grid absolute inset-0 opacity-45 transition-transform duration-500 group-hover:scale-110" />
+                      {project.image ? (
+                        <>
+                          <img
+                            src={project.image}
+                            alt={`${project.title} preview`}
+                            loading="lazy"
+                            decoding="async"
+                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/55" />
+                        </>
+                      ) : (
+                        <div className="cyber-grid absolute inset-0 opacity-45 transition-transform duration-500 group-hover:scale-110" />
+                      )}
                       <div className="relative z-10 flex h-full flex-col justify-between">
-                        <div className="flex items-center justify-between">
-                          <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-300 backdrop-blur-md">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="rounded-full border border-white/20 bg-black/55 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cyan-300 backdrop-blur-md">
                             {project.metricBadge}
                           </span>
-                          <span className="rounded-full border border-white/10 bg-black/30 px-2.5 py-1 font-mono text-[10px] text-slate-300">
+                          <span className="rounded-full border border-white/15 bg-black/50 px-2.5 py-1 font-mono text-[10px] text-slate-200 backdrop-blur-md">
                             {project.category}
                           </span>
                         </div>
 
                         <div className="flex items-end justify-between">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-black/40 text-cyan-300 shadow-lg backdrop-blur-md transition-transform duration-500 group-hover:scale-110">
-                            <Icon className="h-7 w-7" />
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-black/55 text-cyan-300 shadow-lg backdrop-blur-md transition-transform duration-500 group-hover:scale-110">
+                            <Icon className="h-5 w-5" />
                           </div>
-                          <span className="inline-flex items-center gap-1 rounded-lg bg-black/40 px-2.5 py-1 font-mono text-[10px] text-white/80 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/60 px-2.5 py-1 font-mono text-[10px] text-white/90 opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
                             <Eye className="h-3 w-3 text-cyan-400" />
                             Inspect Architecture
                           </span>
