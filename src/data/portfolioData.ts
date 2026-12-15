@@ -266,13 +266,29 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
-export const GENAI_ARCHITECTURES = [
+export interface GenAIArchitecture {
+  id: string;
+  title: string;
+  badge: string;
+  description: string;
+  demoUrl?: string;
+  githubUrl?: string;
+  nodes: {
+    step: string;
+    title: string;
+    detail: string;
+  }[];
+}
+
+export const GENAI_ARCHITECTURES: GenAIArchitecture[] = [
   {
     id: 'rag',
     title: 'Live News RAG Engine',
     badge: 'FAISS + Sentence Embeddings + Gemini',
     description:
       'Production retrieval-augmented pipeline demonstrated in news-summarizer-rag: ingests live RSS feeds (BBC, NDTV, Google News), computes dense vector embeddings, ranks semantic matches with confidence scoring, and routes to grounded generation or transparent general fallback.',
+    demoUrl: 'https://news-summarizer-rag-by-abhishekchoudhary.streamlit.app/',
+    githubUrl: 'https://github.com/abhishekchoudhary88/news-summarizer-rag',
     nodes: [
       { step: '01', title: 'Live Ingestion', detail: 'Multi-source RSS feed parser & deduplication' },
       { step: '02', title: 'Dense Embedding', detail: 'Sentence-Transformers chunk vectorization' },
@@ -345,8 +361,9 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['Python', 'FAISS', 'LangChain', 'Sentence Transformers', 'Gemini API', 'Docker', 'Streamlit'],
     githubUrl: 'https://github.com/abhishekchoudhary88/news-summarizer-rag',
+    demoUrl: 'https://news-summarizer-rag-by-abhishekchoudhary.streamlit.app/',
     visualTheme: 'purple',
-    metricBadge: 'Production RAG',
+    metricBadge: 'Live App • RAG',
     architectureNote: 'RSS Feeds -> Embeddings -> FAISS -> Confidence Filter -> Grounded LLM',
   },
   {

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Bot, Cpu, Sparkles, Terminal } from 'lucide-react';
+import { ArrowRight, Bot, Cpu, ExternalLink, Github, Sparkles, Terminal } from 'lucide-react';
 import { GENAI_ARCHITECTURES } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
 import { TiltCard } from './TiltCard';
@@ -58,9 +58,36 @@ export const GenAISection: React.FC = () => {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.3 }}
             >
-              <p className="mb-8 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              <p className="mb-6 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 {current.description}
               </p>
+
+              {(current.demoUrl || current.githubUrl) && (
+                <div className="mb-8 flex flex-wrap items-center gap-3">
+                  {current.demoUrl && (
+                    <a
+                      href={current.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-cyan-500 to-purple-600 px-4 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(34,211,238,0.3)] transition hover:brightness-110 sm:text-sm"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      Try Live Demo
+                    </a>
+                  )}
+                  {current.githubUrl && (
+                    <a
+                      href={current.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white/5 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-cyan-400/50 hover:text-cyan-400 sm:text-sm"
+                    >
+                      <Github className="h-4 w-4" />
+                      View Source
+                    </a>
+                  )}
+                </div>
+              )}
 
               {/* Animated Pipeline Nodes */}
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
