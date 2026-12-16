@@ -163,7 +163,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       'Designing, training, and deploying production-ready intelligent systems — from multimodal AI chatbots and live RSS RAG engines to real-time computer vision and deep learning forecasters.',
     highlights: [
       'Architected a News Intelligence RAG Chatbot using FAISS vector indexing, sentence-transformers, Gemini API, conversation memory, and Docker containerization.',
-      'Built Kimi AI Vision & Multimodal Chatbot Studio integrating text, voice speech-to-text, and image analysis.',
+      'Built and deployed AbhiX AI — Neural Studio Pro, a multi-provider multimodal AI studio (Gemini, Groq, OpenAI, OpenRouter, HuggingFace) with Chat Assistant, Vision Studio, and TXT/PDF export.',
       'Deployed live ML inference apps on Streamlit Cloud with full preprocessing pipelines, FastAPI/Flask backends, and automated evaluation.',
     ],
     tech: ['LangChain', 'LangGraph', 'FAISS', 'FastAPI', 'Streamlit', 'Docker'],
@@ -312,40 +312,43 @@ export const GENAI_ARCHITECTURES: GenAIArchitecture[] = [
   },
   {
     id: 'multimodal',
-    title: 'Multimodal Vision & Voice Studio',
-    badge: 'Kimi LLM + Vision + Web Speech API',
+    title: 'AbhiX AI — Neural Studio Pro',
+    badge: 'Multi-Provider LLM + Vision Studio',
     description:
-      'Inspired by Kimi Model AI Chatbot & Vision Studio: unified glassmorphic interface combining speech-to-text voice prompting, image understanding, and streaming markdown responses.',
+      'Production multi-provider AI workspace deployed on Render: combines streaming Chat Assistant (English, Hindi & Hinglish), Vision Studio for image analysis, Saved Outputs, and instant .txt / PDF export across Gemini, Groq, OpenAI, OpenRouter, and HuggingFace.',
+    demoUrl: 'https://abhix-ai.onrender.com/',
+    githubUrl: 'https://github.com/abhishekchoudhary88/Chatbot',
     nodes: [
-      { step: '01', title: 'Multimodal Input', detail: 'Voice (Web Speech API), text prompts, & visual frames' },
-      { step: '02', title: 'Context Encoder', detail: 'Unified vision-language tokenization & prompt framing' },
-      { step: '03', title: 'LLM Inference', detail: 'Kimi / OpenAI API orchestration with session history' },
-      { step: '04', title: 'Interactive UI', detail: 'Streaming markdown, syntax blocks & visual insights' },
+      { step: '01', title: 'Multimodal Input', detail: 'Chat prompts (EN/HI/Hinglish), visual frames & style presets' },
+      { step: '02', title: 'Provider Router', detail: 'Dynamic switching across Gemini, Groq, OpenAI, OpenRouter & HF' },
+      { step: '03', title: 'Vision & Chat Core', detail: 'Streaming markdown inference, Vision Studio & thread memory' },
+      { step: '04', title: 'Export & History', detail: 'Saved outputs library with one-click .txt and PDF export' },
     ],
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'kimi-ai-chatbot',
-    title: 'AI Vision / Kimi AI Chatbot',
+    id: 'abhix-ai-studio',
+    title: 'AbhiX AI — Neural Studio Pro',
     category: 'Gen AI & LLMs',
     featured: true,
     shortDescription:
-      'Multimodal AI chatbot and Vision Studio supporting text, voice typing, and image analysis powered by Kimi LLM & NLP.',
+      'Multi-provider multimodal AI studio featuring streaming Chat Assistant (EN/HI/Hinglish), Vision Studio, and TXT/PDF export.',
     fullDescription:
-      'Built an interactive multimodal AI studio capable of processing both conversational text and visual inputs. Integrates Web Speech API for hands-free voice prompts, clean markdown response rendering, and context-aware API orchestration.',
+      'Built and deployed AbhiX AI — Neural Studio Pro on Render, unifying Chat Assistant and Vision Studio inside a 3D neural-particle workspace. Supports dynamic switching across Gemini, Groq, OpenAI, OpenRouter, and HuggingFace models with response style tuning, persistent recent chat threads, Saved Outputs, and one-click TXT/PDF export.',
     highlights: [
-      'Multimodal text + image understanding workflow',
-      'Voice-to-text prompt input via Web Speech API',
-      'Context-aware multi-turn conversation interface',
+      'Multi-provider orchestration across Gemini, Groq, OpenAI, OpenRouter & HuggingFace',
+      'Dedicated Chat Assistant (English, Hindi, Hinglish) & Vision Studio for image analysis',
+      'Persistent chat threads, Saved Outputs & instant .txt / PDF export',
     ],
-    techStack: ['Kimi LLM', 'Python', 'NLP', 'Computer Vision', 'Prompt Engineering', 'Glassmorphism UI'],
+    techStack: ['Python', 'Gemini / Groq / OpenAI', 'OpenRouter / HuggingFace', 'Vision AI', 'Streaming UI', 'Render'],
     githubUrl: 'https://github.com/abhishekchoudhary88/Chatbot',
+    demoUrl: 'https://abhix-ai.onrender.com/',
     image: './projects/kimi-ai-chatbot.jpg',
     visualTheme: 'cyan',
-    metricBadge: 'Multimodal LLM',
-    architectureNote: 'Text + Image + Speech -> Prompt Orchestrator -> Kimi LLM API',
+    metricBadge: 'Live App • GenAI',
+    architectureNote: 'Chat / Vision Input -> Multi-Provider Router -> Streaming LLM -> Threads + TXT/PDF Export',
   },
   {
     id: 'news-summarizer-rag',
