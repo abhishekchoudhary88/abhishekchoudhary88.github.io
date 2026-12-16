@@ -157,7 +157,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               ) : (
                 <span className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-white/5 px-4 py-2.5 font-mono text-xs text-[var(--text-muted)]">
                   <Lock className="h-3.5 w-3.5" />
-                  Local / Applied Build (Repo Not Public)
+                  Code available on request
                 </span>
               )}
             </div>

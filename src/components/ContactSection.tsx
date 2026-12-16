@@ -196,7 +196,7 @@ export const ContactSection: React.FC = () => {
                 Send a Transmission
               </h3>
               <p className="mt-1 font-mono text-xs text-[var(--text-muted)]">
-                Powered by encrypted Web3Forms delivery
+                Messages are delivered via Web3Forms
               </p>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -214,7 +214,7 @@ export const ContactSection: React.FC = () => {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Ada Lovelace"
+                      placeholder="Your full name"
                       className="w-full rounded-xl border border-[var(--border-subtle)] bg-white/[0.04] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
                     />
                   </div>

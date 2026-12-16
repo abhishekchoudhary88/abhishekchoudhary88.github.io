@@ -60,28 +60,29 @@ export const AboutSection: React.FC = () => {
               <div className="space-y-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
                 <p>
                   I&apos;m <strong className="text-[var(--text-primary)]">Abhishek Choudhary</strong>,
-                  an <strong className="text-cyan-400">AI Engineer, Data Scientist, and Generative AI Developer</strong>{' '}
+                  an <strong className="text-cyan-400">AI Engineer and Generative AI Developer</strong>{' '}
                   based in Jaipur, Rajasthan, India, with a completed{' '}
                   <strong className="text-[var(--text-primary)]">
-                    Bachelor of Computer Applications (BCA)
+                    BCA from Manipal University Jaipur
                   </strong>{' '}
-                  from Manipal University Jaipur.
+                  (April 2023 – June 2026), currently pursuing my{' '}
+                  <strong className="text-[var(--text-primary)]">MCA</strong> (June 2026 – Present).
                 </p>
                 <p>
-                  My work spans the full AI lifecycle: exploratory data analysis, statistical
-                  modeling, deep neural networks (CNNs, RNNs, LSTMs), and shipping real-world{' '}
+                  I work at <strong className="text-[var(--text-primary)]">Vaani AI</strong>{' '}
+                  (a product of{' '}
                   <strong className="text-[var(--text-primary)]">
-                    Large Language Model (LLM)
-                  </strong>{' '}
-                  applications powered by Retrieval-Augmented Generation (RAG), FAISS vector search,
-                  LangChain, and LangGraph.
+                    Tech Brain Bucks Infosoft Private Limited
+                  </strong>
+                  ), where I run live demos of AI voice agents for business clients and design
+                  agent prompts, call flows, and knowledge bases—including order-taking and
+                  hiring-screening agents.
                 </p>
                 <p>
-                  Through my Data Science &amp; AI training at{' '}
-                  <strong className="text-[var(--text-primary)]">RNS IT Solutions</strong> and my
-                  role as a <strong className="text-[var(--text-primary)]">Data Science Trainer at TIPS-G Institute</strong>,
-                  I combine hands-on engineering with clear technical mentorship—turning complex
-                  algorithms into measurable business impact.
+                  My work also spans LLM applications with Retrieval-Augmented Generation (RAG),
+                  chatbots, Machine Learning models, data analysis, and Power BI dashboards built
+                  with Python, SQL, and modern AI APIs. I also teach and mentor students in Data
+                  Science and AI.
                 </p>
               </div>
             </TiltCard>

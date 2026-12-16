@@ -57,8 +57,8 @@ export const ExperienceSection: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="02 // EXPERIENCE TIMELINE"
-          title="Applied Industry Training & Technical Leadership"
-          description="From applied Data Science & AI training at RNS IT Solutions to mentoring as a Data Science Trainer and shipping Generative AI applications."
+          title="1.5 Years Experience + 3-Month Internship"
+          description="From applied Data Science & AI engineering at Tech Brain Bucks Infosoft Private Limited to running live AI voice-agent demos and designing prompts at Vaani AI."
         />
 
         <div ref={containerRef} className="relative pl-6 sm:pl-10">

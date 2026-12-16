@@ -309,7 +309,7 @@ export const ProjectsSection: React.FC = () => {
                           Details
                         </button>
 
-                        {project.githubUrl && (
+                        {project.githubUrl ? (
                           <a
                             href={project.githubUrl}
                             target="_blank"
@@ -320,6 +320,12 @@ export const ProjectsSection: React.FC = () => {
                             <Github className="h-3.5 w-3.5" />
                             Code
                           </a>
+                        ) : (
+                          !project.demoUrl && (
+                            <span className="inline-flex items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-white/[0.03] px-3 py-2 font-mono text-[11px] text-[var(--text-muted)]">
+                              Code available on request
+                            </span>
+                          )
                         )}
 
                         {project.demoUrl && (

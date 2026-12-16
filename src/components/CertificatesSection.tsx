@@ -37,7 +37,7 @@ export const CertificatesSection: React.FC = () => {
         <SectionHeader
           eyebrow="06 // CERTIFICATES"
           title="Verified Credentials & Technical Certifications"
-          description="Industry certifications across DeepLearning.AI & Stanford, Meta, IBM, Google, British Airways, Deloitte, HackerRank, WE RNS IT Solutions, and TIPS-G."
+          description="Industry certifications across DeepLearning.AI & Stanford, Meta, IBM, Google, British Airways, Deloitte, HackerRank, Tech Brain Bucks Infosoft Private Limited, and TIPS-G."
         />
 
         {/* Filter Pills */}

@@ -131,10 +131,9 @@ export const SkillsSection: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Subtle Category Progress Accent */}
+                    {/* Subtle Category Capability Count */}
                     <div className="mt-6 flex items-center justify-between pt-3 font-mono text-[11px] text-[var(--text-muted)]">
                       <span>{category.skills.length} Core Capabilities</span>
-                      <span className="text-cyan-400">Production Ready</span>
                     </div>
                   </TiltCard>
                 </motion.div>

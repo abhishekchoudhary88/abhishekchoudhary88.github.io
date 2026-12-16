@@ -8,7 +8,7 @@ Ultra-premium, animated 3D portfolio built with **React, TypeScript, Tailwind CS
 - **Interactive 3D Neural Core**: React Three Fiber + Three.js scene with pointer parallax, orbital data rings, particle cloud, and automatic CSS fallback when WebGL is unavailable.
 - **GPU-Accelerated Animations**: `TechMarquee` AI stack ticker, GSAP ScrollTrigger timeline spine, staggered skill & project reveals, 3D tilt cards, magnetic buttons, custom desktop reticle cursor, and modal transitions.
 - **Responsive Mobile-First Architecture**: Verified across `375px` mobile, `768px` tablet, and `1440px` desktop viewports with GPU-optimized mobile animations and `prefers-reduced-motion` support.
-- **Verified Content**: Real projects, GitHub links, live Streamlit demos, 15 verified certificates (DeepLearning.AI & Stanford, Meta, IBM, Google, British Airways, Deloitte, HackerRank, WE RNS IT Solutions, TIPS-G), updated resume PDF, and Web3Forms contact form.
+- **Verified Content**: Real projects, GitHub links, live Streamlit & Render demos, 15 verified certificates (DeepLearning.AI & Stanford, Meta, IBM, Google, British Airways, Deloitte, HackerRank, Tech Brain Bucks Infosoft Private Limited, TIPS-G), resume PDF, and Web3Forms contact form.
 
 ## Local Development
 
